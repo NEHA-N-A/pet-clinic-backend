@@ -1,0 +1,16 @@
+# 1. Use a base image with Java installed
+FROM openjdk:17-jdk-slim
+
+# 2. Set working directory inside the container
+WORKDIR /app
+
+# 3. Copy the built jar file from your host machine into the container
+COPY target/*.jar app.jar
+
+# 4. Expose the port your Spring Boot app will run on
+EXPOSE 8080
+
+# 5. Run the jar file when the container starts
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
